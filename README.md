@@ -128,11 +128,9 @@ firmware/
 docs/                                circuit diagram, renders
 ```
 
-## Team
+## Author
 
-| Member | Responsibility |
-|--------|----------------|
-| Hussain Zia | Project lead, design, documentation, technical coordination, soldering |
+**Hussain Zia** ([@hussainzia](https://github.com/hussainzia))
 
 ## Acknowledgements
 
