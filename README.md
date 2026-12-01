@@ -132,7 +132,11 @@ docs/                                circuit diagram, renders
 
 | Member | Responsibility |
 |--------|----------------|
-| Hussain Zia | Project lead, CAD design, documentation |
+| Hussain Zia | Project lead, design, documentation, technical coordination, soldering |
+
+## Acknowledgements
+
+- Code, documentation, diagrams and 3D models were developed with the help of Claude, an AI assistant by Anthropic. Commits are marked as co-authored.
 
 ## License
 
