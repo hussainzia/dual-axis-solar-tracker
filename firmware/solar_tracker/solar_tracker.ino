@@ -12,6 +12,8 @@
   Library: Servo (built into the Arduino IDE)
 
   Serial Monitor (115200 baud) prints the light readings, angles and panel voltage.
+  Commands (one per line, from the Serial Monitor or the IoT dashboard's serial bridge):
+    park  - move flat and stay there        auto - resume sun tracking
 */
 
 #include <Servo.h>
@@ -58,7 +60,25 @@ void setup() {
   Serial.println(F("Solar tracker ready"));
 }
 
+// Reads "park" / "auto" commands sent over USB serial.
+void readCommands() {
+  static char buf[16];
+  static uint8_t len = 0;
+  while (Serial.available()) {
+    char c = Serial.read();
+    if (c == '\n' || c == '\r') {
+      buf[len] = 0;
+      if (strcmp(buf, "park") == 0) { tracker.park(); Serial.println(F("OK park")); }
+      else if (strcmp(buf, "auto") == 0) { tracker.resume(); Serial.println(F("OK auto")); }
+      len = 0;
+    } else if (len < sizeof(buf) - 1) {
+      buf[len++] = c;
+    }
+  }
+}
+
 void loop() {
+  readCommands();
   unsigned long now = millis();
   if (now - lastUpdate < UPDATE_MS) return;
   lastUpdate = now;
@@ -82,6 +102,6 @@ void loop() {
     Serial.print(F(" | pan ")); Serial.print(tracker.panAngle());
     Serial.print(F(" tilt ")); Serial.print(tracker.tiltAngle());
     Serial.print(F(" | panel ")); Serial.print(volts, 2); Serial.print(F(" V"));
-    Serial.println(tracker.isNight() ? F(" | NIGHT") : F(""));
+    Serial.println(tracker.isParkedByCommand() ? F(" | PARKED") : tracker.isNight() ? F(" | NIGHT") : F(""));
   }
 }
