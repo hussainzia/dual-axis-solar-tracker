@@ -32,6 +32,7 @@ class Tracker {
 
   // Call with the four LDR readings (0..1023, higher = brighter). Returns true if a servo moved.
   bool update(int tl, int tr, int bl, int br) {
+    if (holdPark) return moveToward(cfg.parkPan, cfg.parkTilt);   // parked by command
     int avg = (tl + tr + bl + br) / 4;
 
     if (avg < cfg.nightLevel) {
@@ -64,6 +65,11 @@ class Tracker {
     return moved;
   }
 
+  // Remote control (e.g. from the phone app via the serial bridge).
+  void park() { holdPark = true; }
+  void resume() { holdPark = false; }
+  bool isParkedByCommand() const { return holdPark; }
+
   int panAngle() const { return pan; }
   int tiltAngle() const { return tilt; }
   bool isNight() const { return night; }
@@ -73,6 +79,7 @@ class Tracker {
   int pan, tilt;
   int darkCount = 0;
   bool night = false;
+  bool holdPark = false;
 
   static int abs_(int v) { return v < 0 ? -v : v; }
   static int clamp(int v, int lo, int hi) { return v < lo ? lo : (v > hi ? hi : v); }

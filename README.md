@@ -36,6 +36,7 @@ A 3D-printable solar tracker that turns a small solar panel to face the sun all 
 | Passing cloud / night | Cloud ignored; parks flat at night |
 | Very low sun | Stays inside the servo limits (tilt 10–170°) |
 | Balanced light | No servo movement (no jitter) |
+| Park / auto commands | Parks flat on command, then resumes tracking |
 
 ```bash
 cd firmware/test
@@ -103,6 +104,9 @@ Before fitting the horns, centre both servos at 90° (upload the firmware with t
 3. Open the Serial Monitor at **115200 baud** to see the four light readings, the servo angles and the panel voltage.
 4. **Calibrate:** cover all four LDRs with the same sheet of paper. If one reads lower, raise its value in `CAL[]` (100 = no change).
 5. **Tune** in `tracker.h`: `tolerancePct` (dead band), `maxStep` (speed) and `nightLevel` (when to park).
+6. **Commands:** type `park` or `auto` in the Serial Monitor (newline ending) to park the panel flat or resume tracking.
+
+**Phone app:** the [IoT Dashboard](https://github.com/hussainzia/iot-dashboard-node-react-native) shows the tracker live on your phone (voltage chart, angles, light sensors) and has Park / Track buttons, through a small Node.js serial bridge.
 
 ## CAD (SolidWorks)
 

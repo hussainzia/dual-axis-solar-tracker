@@ -130,6 +130,21 @@ int main() {
     CHECK(!moved, "tracker jitters on balanced light");
   }
 
+  // 6. Remote park / resume commands.
+  {
+    TrackerConfig cfg;
+    Tracker t(cfg);
+    V sun = sunDir(45, 30);
+    for (int i = 0; i < 600; i++) step(t, sun);
+    t.park();
+    for (int i = 0; i < 200; i++) step(t, sun);
+    CHECK(t.panAngle() == cfg.parkPan && t.tiltAngle() == cfg.parkTilt, "park command ignored");
+    t.resume();
+    for (int i = 0; i < 600; i++) step(t, sun);
+    CHECK(pointingError(sun, t.panAngle(), t.tiltAngle()) < 5.0, "did not resume tracking");
+    std::printf("park / auto commands work\n");
+  }
+
   std::printf(failures ? "\n%d TEST(S) FAILED\n" : "\nALL TESTS PASSED\n", failures);
   return failures ? 1 : 0;
 }
