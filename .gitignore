@@ -7,3 +7,9 @@ build/
 Thumbs.db
 *.SLDPRT~
 ~$*
+
+# Secrets: never commit
+.env
+secrets.h
+*.pem
+*.key
